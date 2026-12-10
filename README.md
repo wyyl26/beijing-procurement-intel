@@ -5,6 +5,9 @@
 > 一个可复现的采集—治理—分析管道，而不是"能跑通的爬虫脚本"。
 > 数据来源为政府主动公开信息；采集频率 1 次/秒；**不采集任何个人信息**。
 
+**仓库**：https://github.com/wyyl26/beijing-procurement-intel
+**在线报告**：https://wyyl26.github.io/beijing-procurement-intel/ （启用 Pages 后可访问，报告为单文件 HTML，无需后端）
+
 ---
 
 ## 一、这个项目回答什么问题
