@@ -1,5 +1,9 @@
 # 北京市政府采购中标公告分析 · market-intel
 
+![tests](https://github.com/wyyl26/beijing-procurement-intel/actions/workflows/tests.yml/badge.svg)
+![python](https://img.shields.io/badge/python-3.11%2B-blue)
+![license](https://img.shields.io/badge/license-MIT-green)
+
 从**北京市政府采购网**批量采集「中标公告」与「招标公告」，解析后建立结构化数据库，输出**数据质量报告**与**市场分析报告**（HTML + Excel）。
 
 > 一个可复现的采集—治理—分析管道，而不是"能跑通的爬虫脚本"。
