@@ -27,7 +27,8 @@ def setup_logging(root: Path, level: int = logging.INFO, quiet: bool = False) ->
         datefmt="%H:%M:%S",
     )
 
-    fh = logging.FileHandler(log_file, encoding="utf-8")
+    # utf-8-sig：带 BOM，Windows 记事本 / Get-Content 打开不会乱码
+    fh = logging.FileHandler(log_file, encoding="utf-8-sig")
     fh.setFormatter(fmt)
     logger.addHandler(fh)
 

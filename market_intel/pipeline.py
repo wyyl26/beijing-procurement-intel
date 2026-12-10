@@ -138,21 +138,32 @@ def crawl_detail(
 
     fetched = 0
     failed = 0
+    slow_streak = 0
+    stopped_reason = ""
     for idx, row in enumerate(rows, start=1):
         path = raw_path_for(cfg, row["column_code"], row["list_date"], row["detail_url"])
         result = client.get(row["detail_url"], save_to=path)
         if result.ok:
             db.mark_link(conn, row["detail_url"], "done", raw_path=str(path), bump_attempt=True)
             fetched += 1
+            # 自我保护：站点变慢通常意味着限流，继续抓只会更糟
+            slow_streak = slow_streak + 1 if result.elapsed_ms > 5000 else 0
         else:
             db.mark_link(conn, row["detail_url"], "failed", error=result.error, bump_attempt=True)
             failed += 1
             log.warning("详情失败 %s：%s", row["detail_url"], result.error)
         if idx % 20 == 0:
             log.info("进度 %d/%d（成功 %d，失败 %d）", idx, len(rows), fetched, failed)
+        if slow_streak >= 10:
+            stopped_reason = "slow_site"
+            log.warning(
+                "连续 %d 页响应超过 5 秒，判定站点已限流，主动停止本轮抓取（已抓 %d 条）",
+                slow_streak, fetched,
+            )
+            break
 
     log.info("详情抓取完成：成功 %d，失败 %d", fetched, failed)
-    return {"fetched": fetched, "failed": failed, "stats": client.stats}
+    return {"fetched": fetched, "failed": failed, "stats": client.stats, "stopped_reason": stopped_reason}
 
 
 # --------------------------------------------------------------------------
