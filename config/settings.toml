@@ -1,0 +1,112 @@
+# =============================================================
+# market-intel 配置文件
+# 说明：这里放"会变的参数"，代码里不写死。
+# 改完保存即可生效，不需要重新安装任何东西。
+# =============================================================
+
+[project]
+name = "beijing-procurement-intel"
+description = "北京市政府采购中标公告采集与分析"
+timezone = "Asia/Shanghai"
+
+[site]
+base_url = "http://www.ccgp-beijing.gov.cn"
+# 使用哪个站点适配器（对应 market_intel/adapters/ 里注册的名字）
+adapter = "beijing_ccgp"
+# 列表页所在的外壳页，作为 Referer 更礼貌
+referer = "/xxgg/A002004index_1.htm"
+user_agent = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0 Safari/537.36"
+# 每次请求间隔（秒）。1.0 = 一秒一次，别调太小
+delay_seconds = 1.0
+timeout_seconds = 20
+# 失败重试次数与退避倍数（第 n 次失败等 backoff^n 秒）
+retries = 3
+retry_backoff = 2.0
+
+# -------------------------------------------------------------
+# 栏目配置：一个栏目 = 一类公告列表
+# url 里的 {page} 会被替换成页码，从 1 开始
+# kind: award=中标/成交公告，tender=招标公告（用于取预算金额）
+# -------------------------------------------------------------
+
+[[columns]]
+code = "sj_award"
+label = "市级·中标公告"
+level = "市级"
+kind = "award"
+url = "/xxgg/sjxxgg/zbggs/A002004001002index_{page}.htm"
+enabled = true
+
+[[columns]]
+code = "qj_award"
+label = "区级·中标公告"
+level = "区级"
+kind = "award"
+url = "/xxgg/qjxxgg/qjzbggs/A002004002002index_{page}.htm"
+enabled = true
+
+[[columns]]
+code = "sj_tender"
+label = "市级·招标公告"
+level = "市级"
+kind = "tender"
+url = "/xxgg/sjxxgg/zbgg/A002004001001index_{page}.htm"
+enabled = true
+
+[[columns]]
+code = "qj_tender"
+label = "区级·招标公告"
+level = "区级"
+kind = "tender"
+url = "/xxgg/qjxxgg/qjzbgg/A002004002001index_{page}.htm"
+enabled = false
+
+# -------------------------------------------------------------
+# 抓取策略
+# -------------------------------------------------------------
+[fetch]
+# 每个栏目最多翻多少页，0 = 翻到最后一页
+max_pages_per_column = 0
+# 列表里出现早于该日期的公告就停止翻页（站点只保留约 4 个月）
+stop_before_date = "2026-08-01"
+# 单次运行最多抓多少条详情，0 = 不限制（调试时可设 30）
+detail_limit = 0
+
+# -------------------------------------------------------------
+# 存储
+# -------------------------------------------------------------
+[storage]
+db_path = "data/market.db"
+raw_dir = "data/raw"
+export_dir = "data/exports"
+
+# -------------------------------------------------------------
+# 分析口径（改这里 = 改统计口径，不用改代码）
+# -------------------------------------------------------------
+[analysis]
+top_n = 5
+# 医疗设备：标题或项目名称命中以下任一关键词即归入该品类
+medical_device_keywords = [
+  "医用设备", "医疗设备", "医疗仪器", "医疗器械",
+  "内镜", "腹腔镜", "胃镜", "肠镜",
+  "超声", "彩超", "CT", "磁共振", "MRI", "DR", "X线", "X光",
+  "呼吸机", "麻醉机", "监护仪", "除颤", "输液泵", "注射泵",
+  "生化分析", "免疫分析", "血球", "血气", "检验", "试剂",
+  "手术床", "手术台", "无影灯", "消毒", "灭菌",
+  "病床", "担架", "急救", "影像",
+]
+# 采购人命中以下关键词也视为医疗场景（与上一条取并集）
+medical_org_keywords = [
+  "医院", "医学中心", "卫生服务中心", "社区卫生", "疾控",
+  "保健院", "卫生院", "急救中心", "血液中心", "康复医院",
+]
+# 带量采购/集采：单独打标签，不混入常规统计
+volume_purchase_keywords = ["集中带量", "带量采购", "集采", "批量采购", "统一采购"]
+
+# -------------------------------------------------------------
+# 报告
+# -------------------------------------------------------------
+[report]
+out_dir = "reports"
+title = "北京市政府采购中标公告分析"
+subtitle = "数据窗口：站点可回采的最近约 4 个月"

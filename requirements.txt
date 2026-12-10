@@ -1,0 +1,10 @@
+# 运行环境：Python 3.11+（3.11 起内置 tomllib，无需额外安装）
+# 安装：python -m pip install -r requirements.txt
+
+lxml>=5.0          # HTML 解析（XPath/CSS）
+pandas>=2.0        # 数据清洗与聚合
+openpyxl>=3.1      # 导出 Excel（含原生图表）
+
+# ---- 以下为可选：本项目默认不依赖，装了会自动启用 ----
+# matplotlib>=3.8  # 如需 PNG 图表（默认改用零依赖的内联 SVG）
+# pytest>=8.0      # 如需 pytest 风格测试（默认用标准库 unittest，也能被 pytest 收集）

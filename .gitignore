@@ -1,0 +1,32 @@
+# ---- Python ----
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# ---- 数据：只提交 200 行样本，全量数据不进仓库 ----
+data/raw/
+data/market.db
+data/exports/*.csv
+data/exports/*.xlsx
+!data/samples/
+
+# ---- 日志 ----
+logs/
+
+# ---- 报告产物（保留样例，其余忽略） ----
+reports/*.html
+reports/*.xlsx
+!reports/sample_*
+
+# ---- 系统与编辑器 ----
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+
+# ---- 本地私有配置（不要提交密钥/路径） ----
+config/local.toml
+.env
