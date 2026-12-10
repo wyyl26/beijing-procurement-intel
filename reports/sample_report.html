@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>北京市政府采购中标公告分析</title>
+<style>
+:root { --ink:#1f2933; --muted:#6b7785; --line:#e4e7eb; --accent:#c0392b; --bg:#fbfbfc; }
+* { box-sizing: border-box; }
+body { margin:0; padding:40px 20px; background:var(--bg); color:var(--ink);
+       font-family: -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif; line-height:1.65; }
+.wrap { max-width: 980px; margin:0 auto; background:#fff; padding:44px 48px;
+        border:1px solid var(--line); border-radius:6px; }
+h1 { font-size:26px; margin:0 0 6px; letter-spacing:.5px; }
+h2 { font-size:18px; margin:38px 0 12px; padding-bottom:8px; border-bottom:2px solid var(--ink); }
+h3 { font-size:15px; margin:22px 0 8px; color:var(--muted); font-weight:600; }
+.sub { color:var(--muted); font-size:13px; margin-bottom:26px; }
+.kpis { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin:26px 0 8px; }
+.kpi { border:1px solid var(--line); border-radius:4px; padding:14px 16px; background:#fdfefe; }
+.kpi .label { font-size:12px; color:var(--muted); }
+.kpi .value { font-size:21px; font-weight:700; margin-top:4px; }
+.kpi .value small { font-size:12px; font-weight:400; color:var(--muted); }
+table { width:100%; border-collapse:collapse; font-size:13.5px; margin:10px 0 4px; }
+th, td { text-align:left; padding:8px 10px; border-bottom:1px solid var(--line); }
+th { background:#f5f6f7; font-weight:600; font-size:12.5px; color:#39424e; }
+td.num, th.num { text-align:right; font-variant-numeric: tabular-nums; }
+.note { background:#fcf7f5; border-left:3px solid var(--accent); padding:12px 16px;
+        font-size:13px; color:#4a4f55; margin:16px 0; }
+.muted { color:var(--muted); font-size:13px; }
+.tag { display:inline-block; padding:1px 8px; border-radius:10px; font-size:12px;
+       background:#eef1f4; color:#4a5561; margin-right:6px; }
+footer { margin-top:44px; padding-top:16px; border-top:1px solid var(--line);
+         color:var(--muted); font-size:12px; }
+@media print { body { background:#fff; padding:0 } .wrap { border:none; padding:0 } }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <h1>北京市政府采购中标公告分析</h1>
+  <p class="sub">实际入库数据范围：2026-11-30 ~ 2026-12-10（站点仅保留最近约 4 个月，本次为抽样采集）　·　数据源：http://www.ccgp-beijing.gov.cn　·　
+     生成时间：2026-12-10 20:08　·　运行 ID：<code>20261210-200836-a369</code></p>
+
+  <div class="kpis"><div class="kpi"><div class="label">医疗设备公告</div><div class="value">44<small> 条</small></div></div><div class="kpi"><div class="label">医疗设备中标额</div><div class="value">2.89 亿元</div></div><div class="kpi"><div class="label">中标供应商</div><div class="value">73<small> 家</small></div></div><div class="kpi"><div class="label">采购单位</div><div class="value">26<small> 家</small></div></div><div class="kpi"><div class="label">CR5（金额口径）</div><div class="value">35.4<small>%</small></div></div><div class="kpi"><div class="label">HHI</div><div class="value">398<small> /竞争较充分</small></div></div><div class="kpi"><div class="label">中标率（中标价/预算）</div><div class="value">99.0<small>%</small></div></div><div class="kpi"><div class="label">全部公告</div><div class="value">420<small> 条</small></div></div></div>
+  <p class="muted">金额单位为元，展示时折算为万/亿；集中度按中标金额计算；医疗设备为关键词 + 采购人并集判定。</p>
+
+  <h2>一、总体规模</h2>
+  <p>本次共分析中标公告 <b>420</b> 条，覆盖采购单位
+     <b>257</b> 家，中标总金额
+     <b>31.27 亿元</b>，单笔中位数 <b>199.5 万元</b>，
+     最大单笔 <b>11.40 亿元</b>。</p>
+  <p>其中医疗设备相关公告 <b>44</b> 条、金额
+     <b>2.89 亿元</b>，占全部金额的
+     <b>9.3%</b>。</p>
+
+  <h3>按月份分布</h3>
+  <svg viewBox="0 0 760 240" width="100%" height="240" xmlns="http://www.w3.org/2000/svg"><line x1="40" y1="206" x2="740" y2="206" stroke="#ddd"/><rect x="118.7" y="202.2" width="192.5" height="3.8" rx="2" fill="#2c3e50"/><text x="215.0" y="196.2" font-size="11" fill="#555" text-anchor="middle">6348.9 万</text><text x="215.0" y="224" font-size="11" fill="#777" text-anchor="middle">2026-11</text><rect x="468.8" y="24.0" width="192.5" height="182.0" rx="2" fill="#2c3e50"/><text x="565.0" y="18.0" font-size="11" fill="#555" text-anchor="middle">30.63 亿</text><text x="565.0" y="224" font-size="11" fill="#777" text-anchor="middle">2026-12</text></svg>
+  <table><thead><tr><th class="">月份</th><th class="num">公告数</th><th class="num">中标金额</th></tr></thead><tbody><tr><td class="">2026-11</td><td class="num">13</td><td class="num">6,348.9 万元</td></tr><tr><td class="">2026-12</td><td class="num">407</td><td class="num">30.63 亿元</td></tr></tbody></table>
+
+  <h2>二、品类结构</h2>
+  <svg viewBox="0 0 760 308" width="100%" height="308" xmlns="http://www.w3.org/2000/svg" role="img"><text x="0" y="30.72" font-size="13" fill="#444">其他</text><rect x="150" y="12" width="520.0" height="26" rx="3" fill="#2c3e50" opacity="1.00"/><text x="678.0" y="30.72" font-size="12" fill="#666">17.90 亿</text><text x="0" y="68.72" font-size="13" fill="#444">物业服务</text><rect x="150" y="50" width="101.8" height="26" rx="3" fill="#2c3e50" opacity="0.95"/><text x="259.7790049029672" y="68.72" font-size="12" fill="#666">3.50 亿</text><text x="0" y="106.72" font-size="13" fill="#444">工程建设</text><rect x="150" y="88" width="98.7" height="26" rx="3" fill="#2c3e50" opacity="0.90"/><text x="256.66339213318156" y="106.72" font-size="12" fill="#666">3.40 亿</text><text x="0" y="144.72" font-size="13" fill="#444">医疗设备</text><rect x="150" y="126" width="84.1" height="26" rx="3" fill="#2c3e50" opacity="0.85"/><text x="242.06367540591665" y="144.72" font-size="12" fill="#666">2.89 亿</text><text x="0" y="182.72" font-size="13" fill="#444">信息化/软件</text><rect x="150" y="164" width="59.7" height="26" rx="3" fill="#2c3e50" opacity="0.80"/><text x="217.72217933234083" y="182.72" font-size="12" fill="#666">2.06 亿</text><text x="0" y="220.72" font-size="13" fill="#444">货物采购</text><rect x="150" y="202" width="37.9" height="26" rx="3" fill="#2c3e50" opacity="0.75"/><text x="195.88172738605095" y="220.72" font-size="12" fill="#666">1.30 亿</text><text x="0" y="258.72" font-size="13" fill="#444">咨询服务</text><rect x="150" y="240" width="6.5" height="26" rx="3" fill="#2c3e50" opacity="0.70"/><text x="164.4533661983789" y="258.72" font-size="12" fill="#666">2221.0 万</text></svg>
+  <p class="muted">品类为关键词粗分类，用于看结构，不用于精确核算。</p>
+
+  <h2>三、医疗设备：供应商集中度</h2>
+  <p>CR5 = <b>35.4%</b>，HHI = <b>398</b>（竞争较充分）。
+     共 <b>73</b> 家供应商参与，中标总额
+     <b>2.89 亿元</b>。</p>
+  <svg viewBox="0 0 760 232" width="100%" height="232" xmlns="http://www.w3.org/2000/svg" role="img"><text x="0" y="30.72" font-size="13" fill="#444">北京亚琪凯瑞科技有限公司</text><rect x="150" y="12" width="520.0" height="26" rx="3" fill="#c0392b" opacity="1.00"/><text x="678.0" y="30.72" font-size="12" fill="#666">3490.0 万</text><text x="0" y="68.72" font-size="13" fill="#444">华润医药商业集团医疗器械有限</text><rect x="150" y="50" width="363.7" height="26" rx="3" fill="#c0392b" opacity="0.95"/><text x="521.6865100286533" y="68.72" font-size="12" fill="#666">2440.9 万</text><text x="0" y="106.72" font-size="13" fill="#444">北京一卓健康科技有限公司</text><rect x="150" y="88" width="295.6" height="26" rx="3" fill="#c0392b" opacity="0.90"/><text x="453.60152435530085" y="106.72" font-size="12" fill="#666">1983.9 万</text><text x="0" y="144.72" font-size="13" fill="#444">海南九州通怡和医疗科技有限公</text><rect x="150" y="126" width="218.5" height="26" rx="3" fill="#c0392b" opacity="0.85"/><text x="376.4724126074499" y="144.72" font-size="12" fill="#666">1466.3 万</text><text x="0" y="182.72" font-size="13" fill="#444">北京合众汇美国际贸易有限公司</text><rect x="150" y="164" width="126.6" height="26" rx="3" fill="#c0392b" opacity="0.80"/><text x="284.5790853868195" y="182.72" font-size="12" fill="#666">849.5 万</text></svg>
+  <table><thead><tr><th class="">供应商</th><th class="num">中标金额</th><th class="num">份额</th><th class="num">中标公告数</th></tr></thead><tbody><tr><td class="">北京亚琪凯瑞科技有限公司</td><td class="num">3,490.0 万元</td><td class="num">12.1%</td><td class="num">1</td></tr><tr><td class="">华润医药商业集团医疗器械有限公司</td><td class="num">2,440.9 万元</td><td class="num">8.4%</td><td class="num">2</td></tr><tr><td class="">北京一卓健康科技有限公司</td><td class="num">1,983.9 万元</td><td class="num">6.9%</td><td class="num">3</td></tr><tr><td class="">海南九州通怡和医疗科技有限公司</td><td class="num">1,466.3 万元</td><td class="num">5.1%</td><td class="num">2</td></tr><tr><td class="">北京合众汇美国际贸易有限公司</td><td class="num">849.5 万元</td><td class="num">2.9%</td><td class="num">2</td></tr></tbody></table>
+  
+  <div class="note">读法：CR5 越高、HHI 越大，说明市场越集中在少数企业手里。
+    按通行划分，HHI &lt; 1500 竞争较充分，1500–2500 中度集中，&gt; 2500 高度集中。</div>
+
+  <h2>四、市级 vs 区级</h2>
+  <table><thead><tr><th class="">层级</th><th class="num">公告数</th><th class="num">中标金额</th></tr></thead><tbody><tr><td class="">市级</td><td class="num">30</td><td class="num">2.51 亿元</td></tr><tr><td class="">区级</td><td class="num">14</td><td class="num">3,859.4 万元</td></tr></tbody></table>
+
+  <h2>五、采购方式分布</h2>
+  <table><thead><tr><th class="">采购方式</th><th class="num">公告数</th><th class="num">中标金额</th></tr></thead><tbody><tr><td class="">未标注</td><td class="num">220</td><td class="num">23.17 亿元</td></tr><tr><td class="">公开招标</td><td class="num">156</td><td class="num">6.70 亿元</td></tr><tr><td class="">竞争性磋商</td><td class="num">43</td><td class="num">1.39 亿元</td></tr><tr><td class="">单一来源</td><td class="num">1</td><td class="num">120.1 万元</td></tr></tbody></table>
+
+  <h2>六、折扣率：中标价相对预算价</h2>
+  <p>全部中标公告中，有 <b>420</b> 条带项目编号，
+     成功配对到招标公告预算并入样计算的 <b>147</b> 条
+     （剔除明显异常 8 条）：
+     中位折扣率 <b>99.0%</b>，平均 <b>91.0%</b>。
+     医疗设备子集配对 <b>23</b> 条，样本过小，仅作参考。</p>
+  <table><thead><tr><th class="">项目（截断）</th><th class="num">预算</th><th class="num">中标金额</th><th class="num">折扣率</th></tr></thead><tbody><tr><td class="">高校科技创新服务能力建设——新一批卓越青年科学家计划项目03、04、05包（第四</td><td class="num">73.6 万元</td><td class="num">11.5 万元</td><td class="num">15.6%</td></tr><tr><td class="">北京清华长庚医院2025财政追加设备采购项目（二）（第1包）-中标公告</td><td class="num">245.0 万元</td><td class="num">54.5 万元</td><td class="num">22.2%</td></tr><tr><td class="">首都医科大学宣武医院2026年医用设备购置项目（分散采购）05包中标公告</td><td class="num">1,839.0 万元</td><td class="num">527.0 万元</td><td class="num">28.7%</td></tr><tr><td class="">2026年首都儿童医学中心医用设备购置项目（通州院区1）第5包、第42包中标公告</td><td class="num">3,291.8 万元</td><td class="num">962.4 万元</td><td class="num">29.2%</td></tr><tr><td class="">高校科技创新服务能力建设——新一批卓越青年科学家计划项目01、02包（第二包）中</td><td class="num">86.0 万元</td><td class="num">27.5 万元</td><td class="num">32.0%</td></tr><tr><td class="">全生命周期孤独症关爱服务项目（包2）中标公告</td><td class="num">139.1 万元</td><td class="num">55.0 万元</td><td class="num">39.5%</td></tr></tbody></table>
+  <div class="note">口径提醒：配对是「按项目编号」把招标公告的项目预算与中标公告的金额对上。
+    若某条中标公告只覆盖项目的一部分包（例如"第 5、42 包"），中标金额会明显小于项目总预算，
+    从而**低估**折扣率——表中 15%–30% 的样本多属此类。因此以**中位数 99%** 作为主结论更稳妥，
+    极端低值应逐条核对包号后再使用。</div>
+
+  <h2>七、数据质量摘要</h2>
+  <table><thead><tr><th class="">指标</th><th class="">数值</th></tr></thead><tbody><tr><td class="">抓取成功率</td><td class="">100.0%</td></tr><tr><td class="">项目编号完整率</td><td class="">100.0%</td></tr><tr><td class="">中标金额完整率</td><td class="">95.24%</td></tr><tr><td class="">采购人完整率</td><td class="">100.0%</td></tr><tr><td class="">金额一致性异常</td><td class="">0 条</td></tr><tr><td class="">预算配对率</td><td class="">36.43%（样本 420）</td></tr><tr><td class="">信用代码完整率</td><td class="">99.82%</td></tr><tr><td class="">带量采购公告</td><td class="">10 条 / 6,063.2 万元</td></tr></tbody></table>
+
+  <h2>八、方法与局限</h2>
+  <ul>
+    <li>采集对象：北京市政府采购网「中标公告」与「招标公告」栏目，市级 + 区级；站点仅保留约 4 个月窗口。</li>
+    <li>数据模型：一条公告对应多条「供应商明细」与「商品明细」，金额一律折算为元。</li>
+    <li>品类判定：设备关键词 + 医疗机构名称的并集，存在少量误判，已在质量报告中标注。</li>
+    <li>折扣率仅在「项目编号能配对到招标公告」的子集内计算，不对外推全量。</li>
+    <li>未采集任何个人信息（联系人、电话），联系方式段落被显式跳过。</li>
+  </ul>
+
+  <footer>
+    数据来源：http://www.ccgp-beijing.gov.cn　|　
+    本项目仅用于学习与研究，数据版权归原发布单位所有　|　
+    生成工具：market-intel v0.1.0
+  </footer>
+</div>
+
+</body>
+</html>

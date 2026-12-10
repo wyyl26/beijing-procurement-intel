@@ -95,11 +95,13 @@ class TestOverviewAndMonthly(unittest.TestCase):
 
 class TestDiscount(unittest.TestCase):
     def test_rate(self):
+        # 注意：notice 表自身也有 budget_yuan 列（中标公告为空），
+        # 这里刻意保留该列，防止 merge 时取错列导致的"永远配对不上"回归
         notices = pd.DataFrame(
             [
-                {"notice_id": "1", "project_no": "P1", "total_amount_yuan": 800, "title": "t"},
-                {"notice_id": "2", "project_no": "P2", "total_amount_yuan": 500, "title": "t"},
-                {"notice_id": "3", "project_no": "P3", "total_amount_yuan": 100, "title": "t"},
+                {"notice_id": "1", "project_no": "P1", "total_amount_yuan": 800, "title": "t", "budget_yuan": None},
+                {"notice_id": "2", "project_no": "P2", "total_amount_yuan": 500, "title": "t", "budget_yuan": None},
+                {"notice_id": "3", "project_no": "P3", "total_amount_yuan": 100, "title": "t", "budget_yuan": None},
             ]
         )
         tender = pd.DataFrame(

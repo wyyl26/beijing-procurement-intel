@@ -16,21 +16,36 @@ def _hit(text: str, keywords: list[str]) -> list[str]:
 
 
 def is_medical(title: str, project_name: str, purchaser: str, analysis_cfg: dict) -> tuple[bool, list[str]]:
-    """标题/项目名命中设备词，或采购人命中医疗机构 → 判为医疗场景。
+    """判定是否为「医疗设备」采购。
 
-    返回 (是否医疗, 命中的关键词)，命中词会写进报告，方便人工复核误判。
+    三条规则（顺序很重要）：
+    1. 命中排除词（保洁/食堂/物业/信息化运维…）→ 直接 false，
+       这类项目采购人虽然是医院，但买的不是设备；
+    2. 标题或项目名命中设备词 → true；
+    3. 采购人是医疗机构，且标题含「设备/器械/仪器」等泛设备词 → true。
+
+    返回 (是否医疗, 命中的关键词)，命中词写进报告，方便人工复核误判。
     """
     device_words = analysis_cfg.get("medical_device_keywords", [])
     org_words = analysis_cfg.get("medical_org_keywords", [])
+    exclude_words = analysis_cfg.get("medical_exclude_keywords", [])
+    generic_device_words = analysis_cfg.get("medical_generic_device_keywords", ["设备", "器械", "仪器"])
 
     subject = f"{clean_text(title)} {clean_text(project_name)}"
+
+    excluded = _hit(subject, exclude_words)
+    if excluded:
+        return False, [f"排除:{word}" for word in excluded[:2]]
+
     hits = _hit(subject, device_words)
     if hits:
         return True, hits
 
     org_hits = _hit(clean_text(purchaser), org_words)
     if org_hits:
-        return True, [f"采购人:{word}" for word in org_hits]
+        generic = _hit(subject, generic_device_words)
+        if generic:
+            return True, [f"采购人:{org_hits[0]}", f"泛设备词:{generic[0]}"]
 
     return False, []
 

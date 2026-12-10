@@ -155,30 +155,35 @@ def by_method(notices: pd.DataFrame) -> list[dict]:
 
 
 def discount_analysis(notices: pd.DataFrame, tender: pd.DataFrame) -> dict:
-    """中标价 / 预算价 = 折扣率。只在能配对上的子集里算。"""
+    """中标价 / 预算价 = 折扣率。只在能配对上的子集里算。
+
+    注意：notice 表自身也有 budget_yuan 列（中标公告为空），
+    所以先把招标预算重命名，避免 merge 后取错列（这是一个真实踩过的坑）。
+    """
     if notices.empty or tender.empty:
-        return {"paired": 0, "candidates": 0, "median_rate": None, "avg_rate": None, "samples": []}
+        return {"paired": 0, "candidates": 0, "median_rate": None, "avg_rate": None,
+                "samples": [], "outliers": 0}
 
     candidates = notices[notices["project_no"].notna() & (notices["project_no"].astype(str) != "")]
-    merged = candidates.merge(
-        tender[["project_no", "budget_yuan"]], on="project_no", how="inner", suffixes=("", "_t")
-    )
-    merged = merged.dropna(subset=["total_amount_yuan", "budget_yuan"])
-    merged = merged[(merged["budget_yuan"] > 0) & (merged["total_amount_yuan"] > 0)]
+    budget = tender[["project_no", "budget_yuan"]].rename(columns={"budget_yuan": "tender_budget_yuan"})
+    merged = candidates.merge(budget, on="project_no", how="inner")
+    merged = merged.dropna(subset=["total_amount_yuan", "tender_budget_yuan"])
+    merged = merged[(merged["tender_budget_yuan"] > 0) & (merged["total_amount_yuan"] > 0)]
     if merged.empty:
-        return {"paired": 0, "candidates": int(len(candidates)), "median_rate": None, "avg_rate": None, "samples": []}
+        return {"paired": 0, "candidates": int(len(candidates)), "median_rate": None,
+                "avg_rate": None, "samples": [], "outliers": 0}
 
-    merged = merged.assign(rate=merged["total_amount_yuan"] / merged["budget_yuan"])
+    merged = merged.assign(rate=merged["total_amount_yuan"] / merged["tender_budget_yuan"])
     # 折扣率异常值：明显大于 1（中标价超预算）或小于 0.1 的先剔除，另行说明
     normal = merged[(merged["rate"] > 0.1) & (merged["rate"] <= 1.05)]
     samples = [
         {
-            "title": row["title"][:40],
-            "budget": float(row["budget_yuan"]),
+            "title": str(row["title"])[:40],
+            "budget": float(row["tender_budget_yuan"]),
             "award": float(row["total_amount_yuan"]),
             "rate": round(float(row["rate"]) * 100, 1),
         }
-        for _, row in normal.head(10).iterrows()
+        for _, row in normal.sort_values("rate").head(10).iterrows()
     ]
     return {
         "paired": int(len(merged)),
@@ -205,7 +210,14 @@ def build_analysis(conn: sqlite3.Connection, cfg: dict) -> dict:
     medical_ids = set(medical["notice_id"]) if not medical.empty else set()
     medical_suppliers = suppliers[suppliers["notice_id"].isin(medical_ids)] if not suppliers.empty else suppliers
 
+    date_min = date_max = None
+    if not notices.empty:
+        dates = notices["publish_date"].dropna().sort_values()
+        if len(dates):
+            date_min, date_max = str(dates.iloc[0]), str(dates.iloc[-1])
+
     return {
+        "date_range": {"min": date_min, "max": date_max},
         "all": {
             "overview": overview(notices, suppliers),
             "by_level": by_level(notices),
@@ -213,6 +225,8 @@ def build_analysis(conn: sqlite3.Connection, cfg: dict) -> dict:
             "by_method": by_method(notices),
             "monthly": monthly(notices),
             "concentration": concentration(suppliers, top_n),
+            # 折扣率用全量中标公告配对，样本更大；医疗设备子集单独给出
+            "discount": discount_analysis(notices, tender),
         },
         "medical": {
             "overview": overview(medical, medical_suppliers),

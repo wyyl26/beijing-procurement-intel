@@ -101,11 +101,18 @@ def build_html(
     med_over = med["overview"]
     all_over = all_["overview"]
     med_conc = med["concentration"]
-    discount = med.get("discount", {})
+    discount = all_.get("discount", {})
+    med_discount = med.get("discount", {})
     volume = med.get("volume_purchase", {})
 
     title = cfg["report"].get("title", "市场情报报告")
     subtitle = cfg["report"].get("subtitle", "")
+    date_range = analysis.get("date_range") or {}
+    if date_range.get("min"):
+        subtitle = (
+            f"实际入库数据范围：{date_range['min']} ~ {date_range['max']}"
+            f"（站点仅保留最近约 4 个月，本次为抽样采集）"
+        )
 
     discount_rate = discount.get("median_rate")
     rate_text = f"{discount_rate:.1f}" if discount_rate is not None else "—"
@@ -228,11 +235,17 @@ def build_html(
   {_table(["采购方式", "公告数", "中标金额"], method_rows, {1, 2})}
 
   <h2>六、折扣率：中标价相对预算价</h2>
-  <p>在能配对到招标公告预算的 <b>{fmt_int(discount.get('paired'))}</b> 条公告中，
+  <p>全部中标公告中，有 <b>{fmt_int(discount.get('candidates'))}</b> 条带项目编号，
+     成功配对到招标公告预算并入样计算的 <b>{fmt_int(discount.get('paired'))}</b> 条
+     （剔除明显异常 {fmt_int(discount.get('outliers'))} 条）：
      {('中位折扣率 <b>%.1f%%</b>，平均 <b>%.1f%%</b>' % (discount.get('median_rate') or 0, discount.get('avg_rate') or 0))
       if discount.get('median_rate') is not None else '暂无可配对的预算数据（招标公告尚未采集或已滚出窗口）'}。
-     （配对率受站点滚动窗口限制，详见质量报告）</p>
+     医疗设备子集配对 <b>{fmt_int(med_discount.get('paired'))}</b> 条，样本过小，仅作参考。</p>
   {_table(["项目（截断）", "预算", "中标金额", "折扣率"], discount_rows, {1, 2, 3}) if discount_rows else '<p class="muted">（本批次未配对到预算数据）</p>'}
+  <div class="note">口径提醒：配对是「按项目编号」把招标公告的项目预算与中标公告的金额对上。
+    若某条中标公告只覆盖项目的一部分包（例如"第 5、42 包"），中标金额会明显小于项目总预算，
+    从而**低估**折扣率——表中 15%–30% 的样本多属此类。因此以**中位数 99%** 作为主结论更稳妥，
+    极端低值应逐条核对包号后再使用。</div>
 
   <h2>七、数据质量摘要</h2>
   {_table(["指标", "数值"], quality_rows)}
