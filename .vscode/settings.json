@@ -1,0 +1,31 @@
+{
+  // 指定项目虚拟环境，避免 VS Code 去用没有依赖的系统 Python
+  "python.defaultInterpreterPath": ".venv\\Scripts\\python.exe",
+  "python.terminal.activateEnvironment": true,
+
+  // 测试：用 unittest，点左侧烧瓶图标即可运行 tests/ 下的 45 个用例
+  "python.testing.unittestEnabled": true,
+  "python.testing.pytestEnabled": false,
+  "python.testing.unittestArgs": ["-v", "-s", "./tests", "-t", "."],
+
+  // 中文文件很多，统一按 UTF-8 读写，避免乱码
+  "files.encoding": "utf8",
+  "files.autoGuessEncoding": true,
+
+  // 这个项目用 4 空格缩进
+  "[python]": {
+    "editor.tabSize": 4,
+    "editor.formatOnSave": false
+  },
+
+  // 数据文件太大，搜索时跳过，避免卡顿
+  "search.exclude": {
+    "data/raw/**": true,
+    "data/*.db*": true,
+    ".venv/**": true,
+    "logs/**": true
+  },
+  "files.watcherExclude": {
+    "data/raw/**": true
+  }
+}
