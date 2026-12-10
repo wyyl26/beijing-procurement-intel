@@ -7,10 +7,15 @@ venv/
 
 # ---- 数据：只提交 200 行样本，全量数据不进仓库 ----
 data/raw/
-data/market.db
+data/*.db
+data/*.db-shm
+data/*.db-wal
 data/exports/*.csv
 data/exports/*.xlsx
 !data/samples/
+
+# ---- 过程记录（含内部讨论，不公开） ----
+对话日志.md
 
 # ---- 日志 ----
 logs/
